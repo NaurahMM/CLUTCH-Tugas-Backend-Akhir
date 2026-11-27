@@ -208,10 +208,11 @@ Format error: `{ "status": "error", "message": "..." }`
 
 ## Pengujian dengan Postman
 
-1. Import file collection Postman ke Postman.
+1. Import file CLUTCH.postman_collection.json ke Postman.
 2. Pastikan server berjalan, lalu jalankan request secara berurutan (variabel `baseUrl` = `http://localhost:5000`).
 3. Request **Create Activity (Tugas)** otomatis menyimpan `_id` ke variabel `activityId` yang dipakai request Detail, Update, dan Delete.
-4. Collection berisi 4 grup: **CRUD**, **Query Parameter**, **Academic Summary**, dan **Error Handling**. Setiap request memiliki test untuk memeriksa status code.
+4. Collection berisi 4 grup: **CRUD**, **Query Parameter**, **Academic Summary**, dan **Error Handling** dengan total 26 test assertions (`Passed: 26, Failed: 0`).
+5. Bukti hasil pengujian lengkap dapat dilihat pada folder **docs/**.
 
 ## Git dan GitHub
 
