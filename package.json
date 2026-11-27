@@ -1,0 +1,28 @@
+{
+  "name": "kuliahtrack",
+  "version": "1.0.0",
+  "description": "KULIAHTRACK - REST API untuk mengelola tugas dan jadwal ujian perkuliahan (Final Project Backend Basic)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "rest-api",
+    "kuliah"
+  ],
+  "author": "Nadia Jasmine Aulia",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

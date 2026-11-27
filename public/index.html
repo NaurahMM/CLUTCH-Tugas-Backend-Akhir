@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLUTCH</title>
+  <!-- <link rel="icon" href="logo.png"> -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="/">
+        <img class="logo" src="logo.png" alt="Logo CLUTCH" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-name">Clu<em>tch</em></span>
+          <span class="brand-tagline">Catatan List Ujian &amp; Tugas Kuliah Harian</span>
+        </div>
+      </a>
+      <div class="bar-actions">
+        <button class="btn" id="btnCalendar" type="button"> Kalender</button>
+        <button class="btn red" data-add>+ Tambah kegiatan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-main">
+        <h1>Tugas &amp; ujianmu, rapi di satu tempat.</h1>
+        <p class="lead">Catat deadline, atur prioritas, dan jangan sampai ada yang kelewat.</p>
+      </div>
+      <aside class="exam" id="examBanner" aria-label="Ujian terdekat"></aside>
+    </section>
+
+    <section class="summary" id="summary" aria-label="Ringkasan akademik"></section>
+
+    <h2 class="section-title">Daftar kegiatan</h2>
+
+    <section class="toolbar" aria-label="Filter dan urutkan">
+      <div class="search-row">
+        <input type="search" id="fSearch" placeholder="🔍  Cari judul atau mata kuliah...">
+      </div>
+      <div class="filter-row">
+        <select id="fJenis" aria-label="Jenis">
+          <option value="">Semua jenis</option>
+          <option>Tugas</option>
+          <option>Ujian</option>
+        </select>
+        <select id="fStatus" aria-label="Status">
+          <option value="">Semua status</option>
+          <option>Belum selesai</option>
+          <option>Sedang dikerjakan</option>
+          <option>Selesai</option>
+          <option value="Terlambat">Terlambat</option>
+        </select>
+        <select id="fPrioritas" aria-label="Prioritas">
+          <option value="">Semua prioritas</option>
+          <option>Tinggi</option>
+          <option>Sedang</option>
+          <option>Rendah</option>
+        </select>
+        <select id="fSort" aria-label="Urutkan">
+          <option value="deadline|asc">Deadline terdekat</option>
+          <option value="deadline|desc">Deadline terjauh</option>
+          <option value="prioritas|asc">Prioritas tertinggi</option>
+          <option value="mataKuliah|asc">Mata kuliah (A-Z)</option>
+          <option value="judul|asc">Judul (A-Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="list" id="list" aria-live="polite"></section>
+
+    <footer class="foot">CLUTCH · dibuat dengan Node.js, Express &amp; MongoDB</footer>
+  </main>
+
+  <!-- Modal Tambah / Edit Kegiatan -->
+  <dialog id="dlg">
+    <form id="form" method="dialog">
+      <h2 id="dlgTitle">Tambah Kegiatan</h2>
+      <label>Judul
+        <input name="judul" required placeholder="Contoh: Makalah Jaringan Komputer">
+      </label>
+      <div class="row">
+        <label>Jenis
+          <select name="jenis" required><option>Tugas</option><option>Ujian</option></select>
+        </label>
+        <label>Deadline / tanggal ujian
+          <input type="date" name="deadline" required>
+        </label>
+      </div>
+      <label>Mata kuliah
+        <input name="mataKuliah" required placeholder="Contoh: Basis Data">
+      </label>
+      <div class="row">
+        <label>Prioritas
+          <select name="prioritas"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select>
+        </label>
+        <label>Status
+          <select name="status"><option selected>Belum selesai</option><option>Sedang dikerjakan</option><option>Selesai</option></select>
+        </label>
+      </div>
+      <label>Catatan (opsional)
+        <textarea name="catatan" rows="2"></textarea>
+      </label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="btnCancel">Batal</button>
+        <button type="submit" class="btn red">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Konfirmasi Hapus Custom -->
+  <dialog id="confirmDlg" class="confirm-dialog">
+    <div class="confirm-box">
+      <h2>Hapus Kegiatan?</h2>
+      <p id="confirmText">Yakin mau menghapus kegiatan ini?</p>
+      <div class="actions">
+        <button type="button" class="btn" id="confirmCancel">Batal</button>
+        <button type="button" class="btn red" id="confirmOk">Ya, hapus</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Kalender & List Kegiatan per Tanggal -->
+  <dialog id="calDlg" class="cal-dialog">
+    <div class="cal-head">
+      <div>
+        <h2 id="calMonthLabel">Bulan Tahun</h2>
+        <div class="cal-legend">
+          <span><i class="dot tugas"></i> Tugas</span>
+          <span><i class="dot ujian"></i> Ujian</span>
+        </div>
+      </div>
+      <div class="cal-nav">
+        <button type="button" class="btn small" id="calPrev" aria-label="Bulan sebelumnya">‹</button>
+        <button type="button" class="btn small" id="calToday">Hari ini</button>
+        <button type="button" class="btn small" id="calNext" aria-label="Bulan berikutnya">›</button>
+        <button type="button" class="btn small danger" id="calClose" aria-label="Tutup kalender">✕</button>
+      </div>
+    </div>
+
+    <div class="cal-grid-wrap">
+      <div class="cal-weekdays">
+        <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+      </div>
+      <div class="cal-days" id="calDays"></div>
+    </div>
+
+    <div class="cal-agenda-head">
+      <h3 id="calAgendaTitle">Agenda Bulan Ini</h3>
+      <button type="button" class="btn small" id="calResetDay" style="display:none">Tampilkan semua di bulan ini</button>
+    </div>
+    <div class="cal-agenda-list" id="calAgendaList"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
