@@ -1,7 +1,7 @@
 {
-  "name": "kuliahtrack",
+  "name": "clutch",
   "version": "1.0.0",
-  "description": "KULIAHTRACK - REST API untuk mengelola tugas dan jadwal ujian perkuliahan (Final Project Backend Basic)",
+  "description": "CLUTCH - Catatan List Ujian & Tugas Kuliah Harian (Final Project Backend Basic)",
   "main": "index.js",
   "type": "module",
   "scripts": {

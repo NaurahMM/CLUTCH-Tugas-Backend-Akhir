@@ -33,7 +33,7 @@ Semua data disimpan dalam satu collection MongoDB: `academicActivities`.
 - dotenv — membaca konfigurasi dari file `.env`
 - nodemon *(dev)* — restart server otomatis saat development
 - Postman — pengujian API
-- MongoDB Compass — melihat isi database (opsional)
+- MongoDB Atlas / MongoDB Compass — manajemen & monitoring database
 - Frontend: HTML, CSS, dan JavaScript murni (tanpa library tambahan)
 
 ## Struktur Folder
@@ -67,7 +67,7 @@ CLUTCH/
 
 ## Instalasi dan Menjalankan Server
 
-1. Pastikan **Node.js** dan **MongoDB Community Server** sudah terpasang dan MongoDB sedang berjalan (MongoDB Compass hanya aplikasi untuk melihat data; server MongoDB-nya harus aktif). Alternatif: gunakan connection string MongoDB Atlas.
+1. Pastikan **Node.js** sudah terpasang dan kamu memiliki cluster aktif di **MongoDB Atlas** (pastikan IP address perangkat sudah terdaftar di menu *Network Access* Atlas). Alternatif: gunakan MongoDB Community Server lokal.
 2. Clone repository lalu masuk ke foldernya:
    ```bash
    git clone <url-repository-kamu>
@@ -80,9 +80,10 @@ CLUTCH/
 4. Salin `.env.example` menjadi `.env`, lalu sesuaikan:
    ```env
    PORT=5000
-   MONGODB_URI=mongodb://127.0.0.1:27017/clutch
+   MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/clutch?appName=Cluster0
    TIMEZONE=Asia/Jakarta
    ```
+   *(Catatan: Jika jaringan/ISP memblokir DNS SRV `mongodb+srv://`, gunakan Standard Connection String `mongodb://...` dari MongoDB Atlas).*
 5. *(Opsional)* Isi database dengan data contoh (**menghapus** isi collection `academicActivities`):
    ```bash
    npm run seed
@@ -92,7 +93,7 @@ CLUTCH/
    npm start        # mode biasa
    npm run dev      # mode development (nodemon)
    ```
-7. Buka `http://localhost:5000` untuk tampilan web. Di MongoDB Compass, connect ke `mongodb://127.0.0.1:27017` lalu buka database `clutch` → collection `academicActivities`.
+7. Buka `http://localhost:5000` untuk tampilan web. Untuk melihat isi database, buka **Data Explorer** di MongoDB Atlas (atau connect melalui MongoDB Compass) lalu buka database `clutch` → collection `academicActivities`.
 
 ## Format Data Kegiatan
 
@@ -208,7 +209,7 @@ Format error: `{ "status": "error", "message": "..." }`
 
 ## Pengujian dengan Postman
 
-1. Import file CLUTCH.postman_collection.json ke Postman.
+1. Import file `CLUTCH.postman_collection.json` ke Postman.
 2. Pastikan server berjalan, lalu jalankan request secara berurutan (variabel `baseUrl` = `http://localhost:5000`).
 3. Request **Create Activity (Tugas)** otomatis menyimpan `_id` ke variabel `activityId` yang dipakai request Detail, Update, dan Delete.
 4. Collection berisi 4 grup: **CRUD**, **Query Parameter**, **Academic Summary**, dan **Error Handling** dengan total 26 test assertions (`Passed: 26, Failed: 0`).
